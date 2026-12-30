@@ -44,4 +44,4 @@ function rodinhasTick(dt){rodinhasTick.t=(rodinhasTick.t||0)-dt;if(rodinhasTick.
    break}
   rodinhasTick.ini=1}}
 /* música de rua: samba ou batidão na porta do bar, mais abafada quanto mais longe */
-function festa(r){const on=r&&r.p.length>1&&!jog.morto;musica('festa',on?r.som===2?'bat':'pis':null,on?.78/(1+r.d*.09)*sst(85,45,r.d):0,on?lerp(9000,650,sst(6,60,r.d)):600,on?ouve(r.x,r.z,1,0)?.p||0:0)}
+function festa(r){if(EST==='menu')return;const on=r&&r.p.length>1&&!jog.morto;musica('festa',on?r.som===2?'bat':'pis':null,on?.78/(1+r.d*.09)*sst(85,45,r.d):0,on?lerp(9000,650,sst(6,60,r.d)):600,on?ouve(r.x,r.z,1,0)?.p||0:0)}

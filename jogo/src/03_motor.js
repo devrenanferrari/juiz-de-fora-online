@@ -39,7 +39,7 @@ const SOLD=new THREE.Vector3(0,1,0);/* para onde fica a luz que vale agora: o so
 const FALHAS=[];function tenta(n,f){try{return f()}catch(e){FALHAS.length<20&&FALHAS.push(n+': '+e.message);DIARIO.erro('peça '+n+': '+e.message);console.warn('peça',n,e)}}
 const TX={},carregados={n:0,t:1};
 const cv=(w,h=w)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d',{willReadFrequently:true})]};
-const barra=()=>{const b=$('#jogar');if(b.disabled&&!PRONTO){const p=min(1,carregados.n/carregados.t);b.textContent='Carregando '+min(99,round(p*100))+'%';b.style.setProperty('--p',p)}};
+const barra=()=>{if(!PRONTO&&PROG<.5)prog(.02+.48*min(1,carregados.n/carregados.t),'Baixando a cidade')};
 const cfgT=(t,rep,aniso)=>{t.wrapU=t.wrapV=rep?1:0;t.anisotropicFilteringLevel=aniso||(LEVE?4:8);return t};
 /* desenho feito em tela 2D vira textura e a tela some da memória */
 let nT=0;const tex=(c,rep=true,srgb=true)=>{const t=new B.DynamicTexture('t'+nT++,c,S,true,B.Texture.TRILINEAR_SAMPLINGMODE);t.update(true);c.width=c.height=1;t.gammaSpace=srgb;t.hasAlpha=true;return cfgT(t,rep)};

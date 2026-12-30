@@ -34,6 +34,7 @@ cab='''<base href="/">
 <meta name="apple-mobile-web-app-title" content="Juiz de Fora">
 <link rel="preload" href="/lib/barlow-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="/lib/three-0.160.0.min.js">
+<link rel="preload" href="/g/tela1a.webp" as="image" fetchpriority="high">
 <style>'''+fonte+'''</style>
 <script>window.__SITE=1;window.__EU=fetch('/api/eu',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null);
 if('serviceWorker'in navigator)addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}),2500))</script>
@@ -41,7 +42,7 @@ if('serviceWorker'in navigator)addEventListener('load',()=>setTimeout(()=>naviga
 t('<style>\n/* Plano:',cab.replace('ORIGEM',ORIGEM)+'\n/* Plano:')
 os.makedirs(PUB+'/g',exist_ok=True)
 # arquivos que o jogo pede
-bot=[r'babylon-enxuto\.js',r'(armas4|armas5|moto2|arv2|chao1|carros_min1|cidade5|obj1|p_base|p_and1|p_gen1|p_mov)\.json',r'(obj1_c|mi1_c|carros_min1|manchas|arv|imp)\.webp',r'(m_)?(fach2_c|fach2_n|carro4)\.webp',r'(fach2_c|fach2_n|carro4|pad|padn1|fogo1)\.bin',r'fogo1_[01]\.webp',r'(m_)?ceu_(dia|tarde)\.jpg',r'ceu_(dia|tarde)_p\.jpg',r'padn?[0-6]\.webp',r'fp_\w+1(\.json|_[cn]\.webp)',r'h_\w+\.(json|webp|bin)',r'k_\w+\.json',r'som_[abcd]1\.json',r'som_r_\w+1\.json',r'z_(vi5|ne1|ca1|cb2|sa1|sp1)\.json',r'cara_\w+\.webp']
+bot=[r'babylon-enxuto\.js',r'(armas4|armas5|moto2|arv2|chao1|carros_min1|cidade5|obj1|p_base|p_and1|p_gen1|p_mov)\.json',r'(obj1_c|mi1_c|carros_min1|manchas|arv|imp)\.webp',r'(m_)?(fach2_c|fach2_n|carro4)\.webp',r'(fach2_c|fach2_n|carro4|pad|padn1|fogo1)\.bin',r'fogo1_[01]\.webp',r'(m_)?ceu_(dia|tarde)\.jpg',r'ceu_(dia|tarde)_p\.jpg',r'padn?[0-6]\.webp',r'fp_\w+1(\.json|_[cn]\.webp)',r'h_\w+\.(json|webp|bin)',r'k_\w+\.json',r'som_[abcd]1\.json',r'som_r_\w+1\.json',r'z_(vi5|ne1|ca1|cb2|sa1|sp1)\.json',r'cara_\w+\.webp',r'tela[123]a\.webp']
 usa=re.compile('^('+'|'.join(bot)+')$');tem=set();DE=JOGO+'/g' if os.path.isdir(JOGO+'/g') else PUB+'/g'  # sem jogo/pub/g, ficam os que já estão em publico/g
 for f in sorted(os.listdir(DE)):
     if not usa.match(f):continue
