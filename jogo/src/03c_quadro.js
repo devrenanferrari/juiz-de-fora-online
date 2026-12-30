@@ -49,8 +49,8 @@ void main(){vec3 C=pos(u);float d=-C.z;/* a arma na mão tem faixa própria de p
  lente:CB+`uniform sampler2D t;uniform highp sampler2D z;uniform vec4 P;uniform vec3 R;uniform float R2;
 float cc(vec2 p){float d=texture(z,p).r,v=P.x*P.y/(P.y-d*(P.y-P.x));return clamp((v-P.z)/v*P.w,0.,1.);}
 void main(){vec3 n=texture(t,u).rgb;float c=cc(u),l=1.+R2*(1.-smoothstep(0.,.3,c));if(c<.02){n=dec(n)*l;o=vec4(sqrt(n/(1.+max(n.r,max(n.g,n.b)))),1.);return;}
- vec3 s=dec(n);float w=1.,g=grao(gl_FragCoord.xy)*6.2832;vec2 k=R.xy*(R.z*c);
- for(int i=0;i<20;i++){float r=sqrt((float(i)+.6)/20.),a=float(i)*2.39996+g;vec2 p=u+vec2(cos(a),sin(a))*r*k;float q=cc(p),m=clamp((q-r*c)*5.+1.,0.,1.);vec3 x=dec(texture(t,p).rgb);s+=x*m;w+=m;}
+ vec3 s=dec(n);float w=1.;vec2 k=R.xy*(R.z*c);
+ for(int i=0;i<26;i++){float r=sqrt((float(i)+.8)/26.),a=float(i)*2.39996;vec2 p=u+vec2(cos(a),sin(a))*r*k;float q=cc(p),m=clamp((q-r*c)*5.+1.,0.,1.);vec3 x=dec(texture(t,p).rgb);s+=x*m;w+=m;}
  s/=w;s=mix(dec(n),s,smoothstep(.02,.16,c))*l;o=vec4(sqrt(s/(1.+max(s.r,max(s.g,s.b)))),1.);}`,
  mede:CB+`uniform sampler2D t;void main(){vec2 d=vec2(.0105,.019);vec3 a=dec(texture(t,u-d).rgb),b=dec(texture(t,u+d).rgb),c=dec(texture(t,u+vec2(d.x,-d.y)).rgb),e=dec(texture(t,u+vec2(-d.x,d.y)).rgb);const vec3 L=vec3(.2627,.678,.0593);vec2 q=u-vec2(.5,.45);float w=.25+exp(-dot(q,q)*5.);o=vec4(dot(log2(vec4(dot(a,L),dot(b,L),dot(c,L),dot(e,L))+.002),vec4(.25))*w,w,0.,1.);}`,
  abre:CB+`uniform sampler2D t,v;uniform vec4 k;void main(){vec2 m=textureLod(t,vec2(.5),9.).rg;float L=exp2(m.r/max(m.g,1e-4)),E=clamp(pow(k.x/max(L,1e-4),k.y),k.z,k.w),a=texelFetch(v,ivec2(0),0).r;o=vec4(a<.01?E:mix(a,E,E<a?.10:.045),0.,0.,1.);}`,

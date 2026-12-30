@@ -903,8 +903,8 @@ void main(){vec3 C=pos(u);float d=-C.z;/* a arma na mão tem faixa própria de p
  lente:CB+`uniform sampler2D t;uniform highp sampler2D z;uniform vec4 P;uniform vec3 R;uniform float R2;
 float cc(vec2 p){float d=texture(z,p).r,v=P.x*P.y/(P.y-d*(P.y-P.x));return clamp((v-P.z)/v*P.w,0.,1.);}
 void main(){vec3 n=texture(t,u).rgb;float c=cc(u),l=1.+R2*(1.-smoothstep(0.,.3,c));if(c<.02){n=dec(n)*l;o=vec4(sqrt(n/(1.+max(n.r,max(n.g,n.b)))),1.);return;}
- vec3 s=dec(n);float w=1.,g=grao(gl_FragCoord.xy)*6.2832;vec2 k=R.xy*(R.z*c);
- for(int i=0;i<20;i++){float r=sqrt((float(i)+.6)/20.),a=float(i)*2.39996+g;vec2 p=u+vec2(cos(a),sin(a))*r*k;float q=cc(p),m=clamp((q-r*c)*5.+1.,0.,1.);vec3 x=dec(texture(t,p).rgb);s+=x*m;w+=m;}
+ vec3 s=dec(n);float w=1.;vec2 k=R.xy*(R.z*c);
+ for(int i=0;i<26;i++){float r=sqrt((float(i)+.8)/26.),a=float(i)*2.39996;vec2 p=u+vec2(cos(a),sin(a))*r*k;float q=cc(p),m=clamp((q-r*c)*5.+1.,0.,1.);vec3 x=dec(texture(t,p).rgb);s+=x*m;w+=m;}
  s/=w;s=mix(dec(n),s,smoothstep(.02,.16,c))*l;o=vec4(sqrt(s/(1.+max(s.r,max(s.g,s.b)))),1.);}`,
  mede:CB+`uniform sampler2D t;void main(){vec2 d=vec2(.0105,.019);vec3 a=dec(texture(t,u-d).rgb),b=dec(texture(t,u+d).rgb),c=dec(texture(t,u+vec2(d.x,-d.y)).rgb),e=dec(texture(t,u+vec2(-d.x,d.y)).rgb);const vec3 L=vec3(.2627,.678,.0593);vec2 q=u-vec2(.5,.45);float w=.25+exp(-dot(q,q)*5.);o=vec4(dot(log2(vec4(dot(a,L),dot(b,L),dot(c,L),dot(e,L))+.002),vec4(.25))*w,w,0.,1.);}`,
  abre:CB+`uniform sampler2D t,v;uniform vec4 k;void main(){vec2 m=textureLod(t,vec2(.5),9.).rg;float L=exp2(m.r/max(m.g,1e-4)),E=clamp(pow(k.x/max(L,1e-4),k.y),k.z,k.w),a=texelFetch(v,ivec2(0),0).r;o=vec4(a<.01?E:mix(a,E,E<a?.10:.045),0.,0.,1.);}`,
@@ -5650,7 +5650,7 @@ const fazCodigo=()=>{SALVO.grana=jog.grana;return'JF1.'+btoa(unescape(encodeURIC
 function leCodigo(t){try{const m=String(t).match(/JF1\.([\w+/=\s]+)/);if(!m)return null;const o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/\s/g,'')))));return o&&typeof o==='object'&&!Array.isArray(o)&&Number.isFinite(+o.grana)?o:null}catch(e){return null}}
 /* ---------- menu ---------- */
 function pintaConta(){const b=$('#bConta'),o=$('#online'),m='Missão '+min(SALVO.hist+1,HIST.length||8)+' de '+(HIST.length||8);b.hidden=false;b.replaceChildren(retrato(SALVO.av,'mn'),el('span',{},el('b',{textContent:CONTA?CONTA.nome:SITE?'Entrar':reais(jog.grana)}),el('small',{textContent:CONTA?reais(jog.grana):SITE?'para salvar o progresso':m})));
- if(!SITE){b.onclick=()=>PRONTO&&abreElenco(1);$('#leva').hidden=false;$('#leva').onclick=async()=>{$('#leva span').textContent=await copia(fazCodigo())?'Copiado! Cole no site novo':'Não deu para copiar'};return}
+ if(!SITE){/* no link antigo, a placa azul leva para o site, onde ficam o online e a conta */o.hidden=false;o.dataset.s='Com os amigos, no site novo';o.onclick=()=>{const a=document.createElement('a');a.href='https://juizdeforaonline.up.railway.app/';a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()};b.onclick=()=>PRONTO&&abreElenco(1);$('#leva').hidden=false;$('#leva').onclick=async()=>{$('#leva span').textContent=await copia(fazCodigo())?'Copiado! Cole no site novo':'Não deu para copiar'};return}
  o.hidden=$('#pOnline').hidden=false;const t=SALA_LINK?'Sala '+SALA_LINK:GENTE_ON>1?GENTE_ON+' pessoas na cidade':GENTE_ON===1?'1 pessoa na cidade':'Com os amigos, até 16';o.dataset.s=$('#pOnline').dataset.s=REDE.on?'Sala '+REDE.sala:t;if(PRONTO)pintaMenu()}
 /* endereço com sala: /sala/ABCDE */
 let SALA_LINK=SITE&&(location.pathname.match(/^\/sala\/([A-Za-z0-9]{5})$/)||[])[1]?.toUpperCase()||'';
@@ -5837,7 +5837,7 @@ function armaPalco(){const y=J.y+1.3;let m=-1e9,A=J.yaw;const S_=hypot(SOLV.x,SO
 function menuCam(dt){if(!PAL.on)return;PAL.t+=dt;PAL.g+=angd(PAL.g,PAL.gq)*min(1,dt*7);J.yaw=PAL.a+PAL.g;PAL.z=lerp(PAL.z,PAL.perto,dt?1-exp(-dt*4.5):1);
  const e=1-exp(-PAL.t*.32),a=PAL.a+.075*sin(PAL.t*.2),d=lerp(4.15,3.5,e)*lerp(1,.80,PAL.z),x=J.x+sin(a)*d,z=J.z+cos(a)*d,y=max(J.y+lerp(1.16,1.46,PAL.z)+.03*sin(PAL.t*.31),alt(x,z)+.4);
  /* em tela estreita o personagem fica no meio do espaço que sobra entre os botões */const ox=lerp(PAL.ox??0,0,PAL.z),oy=lerp(1.13,1.30,PAL.z);cam.position.set(x,y,z);ca.set(J.x+cos(a)*ox,J.y+oy,J.z-sin(a)*ox);cam.up.set(0,1,0);cam.lookAt(ca);const f=33;if(abs(cam.fov-f)>.01||cam.near!==.14){cam.fov=f;cam.near=.14;cam.updateProjectionMatrix()}
- voo_.x=J.x;voo_.z=J.z;camY=a+PI;QI.lente=CFG.qual>0?[d+.55,1.15,.0125,.34]:null}
+ voo_.x=J.x;voo_.z=J.z;camY=a+PI;QI.lente=[d+.55,1.15,.0125,.34]}
 /* a rua continua viva atrás do menu, mas nada acontece com o jogador */
 function passoPalco(dt){if(!PAL.on||!dt)return;tempo+=dt;J.v=J.vv=0;J.perto=1;J.olhar=PAL.a;J.olharP=0;J.m.visible=true;
  if(PAL.vida){carrosTick(dt);if((passoPalco.q=((passoPalco.q||0)+1)%20)===0)fixosTick();for(const p of PES)if(!p.livre){pessoaTick(p,dt);if(hypot(p.x-cam.position.x,p.z-cam.position.z)<1.9)p.m.visible=false}separaG(dt);popula(dt);rodinhasTick(dt)}J.anima(dt)}
@@ -5847,7 +5847,7 @@ function largaPalco(){if(!PAL.on)return;PAL.on=0;PAL.perto=0;J.olhar=null;const 
 const palV=V3();
 function palcoSai(dt){const s=PAL.sai;s.t+=dt/1.25;if(s.t>=1||jog.morto||jog.carro||SALA.on){PAL.sai=null;QI.lente=null;return}const k=s.t<.5?4*s.t**3:1-(2-2*s.t)**3/2,p=cam.position,x=p.x-J.x,z=p.z-J.z,y=p.y-J.y,a1=atan2(x,z),d1=hypot(x,z);let da=angd(s.a,a1);if(s.l>0?da<0:da>0)da+=s.l*2*PI;const a=s.a+da*k;
  let d=lerp(s.d,d1,k)+sin(k*PI)*.25;d=min(d,max(.9,livreAte(J.x,J.y+1.5,J.z,sin(a),0,cos(a),d+.3,.22)-.15));cam.getWorldDirection(palV);const tx=lerp(J.x,p.x+palV.x*8,k*k),ty=lerp(J.y+1.13,p.y+palV.y*8,k*k),tz=lerp(J.z,p.z+palV.z*8,k*k);
- p.set(J.x+sin(a)*d,J.y+lerp(s.y,y,k)+sin(k*PI)*.12,J.z+cos(a)*d);const g=alt(p.x,p.z)+.35;if(p.y<g)p.y=g;ca.set(tx,ty,tz);cam.lookAt(ca);cam.fov=lerp(s.f,cam.fov,k);cam.updateProjectionMatrix();QI.lente=k<.35&&CFG.qual>0?[d+.55,1.15*(1-k/.35),.0125,.34*(1-k/.35)]:null}
+ p.set(J.x+sin(a)*d,J.y+lerp(s.y,y,k)+sin(k*PI)*.12,J.z+cos(a)*d);const g=alt(p.x,p.z)+.35;if(p.y<g)p.y=g;ca.set(tx,ty,tz);cam.lookAt(ca);cam.fov=lerp(s.f,cam.fov,k);cam.updateProjectionMatrix();QI.lente=k<.35?[d+.55,1.15*(1-k/.35),.0125,.34*(1-k/.35)]:null}
 {let id=null,x=0;const c=$('#c');c.addEventListener('pointerdown',e=>{if(EST!=='menu'||!PAL.on)return;id=e.pointerId;x=ponto(e).x});addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const q=ponto(e).x;PAL.gq+=(q-x)*.011;x=q});const f=e=>{if(e.pointerId===id)id=null};addEventListener('pointerup',f);addEventListener('pointercancel',f)}
 
 /* ---------- telas por cima ---------- */

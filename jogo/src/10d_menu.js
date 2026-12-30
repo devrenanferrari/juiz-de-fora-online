@@ -12,7 +12,7 @@ function armaPalco(){const y=J.y+1.3;let m=-1e9,A=J.yaw;const S_=hypot(SOLV.x,SO
 function menuCam(dt){if(!PAL.on)return;PAL.t+=dt;PAL.g+=angd(PAL.g,PAL.gq)*min(1,dt*7);J.yaw=PAL.a+PAL.g;PAL.z=lerp(PAL.z,PAL.perto,dt?1-exp(-dt*4.5):1);
  const e=1-exp(-PAL.t*.32),a=PAL.a+.075*sin(PAL.t*.2),d=lerp(4.15,3.5,e)*lerp(1,.80,PAL.z),x=J.x+sin(a)*d,z=J.z+cos(a)*d,y=max(J.y+lerp(1.16,1.46,PAL.z)+.03*sin(PAL.t*.31),alt(x,z)+.4);
  /* em tela estreita o personagem fica no meio do espaço que sobra entre os botões */const ox=lerp(PAL.ox??0,0,PAL.z),oy=lerp(1.13,1.30,PAL.z);cam.position.set(x,y,z);ca.set(J.x+cos(a)*ox,J.y+oy,J.z-sin(a)*ox);cam.up.set(0,1,0);cam.lookAt(ca);const f=33;if(abs(cam.fov-f)>.01||cam.near!==.14){cam.fov=f;cam.near=.14;cam.updateProjectionMatrix()}
- voo_.x=J.x;voo_.z=J.z;camY=a+PI;QI.lente=CFG.qual>0?[d+.55,1.15,.0125,.34]:null}
+ voo_.x=J.x;voo_.z=J.z;camY=a+PI;QI.lente=[d+.55,1.15,.0125,.34]}
 /* a rua continua viva atrás do menu, mas nada acontece com o jogador */
 function passoPalco(dt){if(!PAL.on||!dt)return;tempo+=dt;J.v=J.vv=0;J.perto=1;J.olhar=PAL.a;J.olharP=0;J.m.visible=true;
  if(PAL.vida){carrosTick(dt);if((passoPalco.q=((passoPalco.q||0)+1)%20)===0)fixosTick();for(const p of PES)if(!p.livre){pessoaTick(p,dt);if(hypot(p.x-cam.position.x,p.z-cam.position.z)<1.9)p.m.visible=false}separaG(dt);popula(dt);rodinhasTick(dt)}J.anima(dt)}
@@ -22,7 +22,7 @@ function largaPalco(){if(!PAL.on)return;PAL.on=0;PAL.perto=0;J.olhar=null;const 
 const palV=V3();
 function palcoSai(dt){const s=PAL.sai;s.t+=dt/1.25;if(s.t>=1||jog.morto||jog.carro||SALA.on){PAL.sai=null;QI.lente=null;return}const k=s.t<.5?4*s.t**3:1-(2-2*s.t)**3/2,p=cam.position,x=p.x-J.x,z=p.z-J.z,y=p.y-J.y,a1=atan2(x,z),d1=hypot(x,z);let da=angd(s.a,a1);if(s.l>0?da<0:da>0)da+=s.l*2*PI;const a=s.a+da*k;
  let d=lerp(s.d,d1,k)+sin(k*PI)*.25;d=min(d,max(.9,livreAte(J.x,J.y+1.5,J.z,sin(a),0,cos(a),d+.3,.22)-.15));cam.getWorldDirection(palV);const tx=lerp(J.x,p.x+palV.x*8,k*k),ty=lerp(J.y+1.13,p.y+palV.y*8,k*k),tz=lerp(J.z,p.z+palV.z*8,k*k);
- p.set(J.x+sin(a)*d,J.y+lerp(s.y,y,k)+sin(k*PI)*.12,J.z+cos(a)*d);const g=alt(p.x,p.z)+.35;if(p.y<g)p.y=g;ca.set(tx,ty,tz);cam.lookAt(ca);cam.fov=lerp(s.f,cam.fov,k);cam.updateProjectionMatrix();QI.lente=k<.35&&CFG.qual>0?[d+.55,1.15*(1-k/.35),.0125,.34*(1-k/.35)]:null}
+ p.set(J.x+sin(a)*d,J.y+lerp(s.y,y,k)+sin(k*PI)*.12,J.z+cos(a)*d);const g=alt(p.x,p.z)+.35;if(p.y<g)p.y=g;ca.set(tx,ty,tz);cam.lookAt(ca);cam.fov=lerp(s.f,cam.fov,k);cam.updateProjectionMatrix();QI.lente=k<.35?[d+.55,1.15*(1-k/.35),.0125,.34*(1-k/.35)]:null}
 {let id=null,x=0;const c=$('#c');c.addEventListener('pointerdown',e=>{if(EST!=='menu'||!PAL.on)return;id=e.pointerId;x=ponto(e).x});addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const q=ponto(e).x;PAL.gq+=(q-x)*.011;x=q});const f=e=>{if(e.pointerId===id)id=null};addEventListener('pointerup',f);addEventListener('pointercancel',f)}
 
 /* ---------- telas por cima ---------- */
