@@ -40,4 +40,4 @@ Mudou alguma coisa no formato das mensagens? Suba o número em `PROTO` (`jogo/sr
 
 ## Créditos
 
-A lista completa de modelos, sons, músicas e licenças está no próprio jogo, em "Créditos e licenças". Mapa © colaboradores do OpenStreetMap.
+A lista completa de modelos, sons, músicas e licenças está em [CREDITOS.md](CREDITOS.md) e no próprio jogo, em "Créditos e licenças". Mapa © colaboradores do OpenStreetMap.

@@ -1,0 +1,21 @@
+# Créditos e licenças
+
+Cada modelo, som, música e textura é de quem está citado aqui, sob a licença indicada.
+
+**Mapa.** Ruas © [colaboradores do OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL). Relevo SRTM. Construções medidas em imagem de satélite (Esri, Maxar).
+
+**Pessoas e animações.** Microsoft Rocketbox (MIT).
+
+**Carros e moto.** Acervo Mint (CC0), ajustados para o jogo.
+
+**Armas e braços.** Modelos sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br), modificados: malha reduzida, textura refeita e marcas de fabricante apagadas. Braços com luva: [bumstrum (DJMaesen)](https://sketchfab.com/3d-models/fps-arms-9452ce4cddde4110a4fd73e555a8e412). Pegadas: ccransh ([fuzil](https://sketchfab.com/3d-models/fps-ak-74m-animations-94be8385c402474cacd39bc096c6ca14), [pistola](https://sketchfab.com/3d-models/fps-pistol-animations-0d7a343dcb6f401197a73c91aee93f6d), [rifle](https://sketchfab.com/3d-models/fps-animations-sniper-rifle-c15ae8393d824f5b929e3f69691cdd31)). M4: [Firewarden](https://sketchfab.com/3d-models/m4a1-40d8ef818c7549a896371cbb1f64fec6). SCAR: [Hitansh_3DArtist](https://sketchfab.com/3d-models/fn-scar-l-assault-rifle-ea1823de59684fd596d9f6726382f948). MP5: [Rotuma](https://sketchfab.com/3d-models/mp5-submachine-gun-a73b61932a0e4eecb5db5c63c158aa24). Rifle .308: [Naudaff3D](https://sketchfab.com/3d-models/m24-bounty-hunter-sniper-rifle-d40e74e2259549f5b025807163f1028c). Pistola 9 mm: [Alexcanot](https://sketchfab.com/3d-models/sig-sauer-p226-e3d4f1ab22f342f4a0891743353c114c). Pistola .45: [egorbelous](https://sketchfab.com/3d-models/m1911-pistol-80a0b8a6c4314da4a7b3a7cfe6cec1d4). Calibre 12: [ccransh e tris09](https://sketchfab.com/3d-models/fps-arms-remington-shotgun-e68ef617fe8a48cca8610d016ffd5881). AK-47: [Operation Steel Tide](https://github.com/AetherRadar/operation-steel-tide) (MIT). Montagem dos conjuntos e medidas de mira: [TY606 e Kwuang Tang](https://github.com/TY606/rust-harbor-iron-rain) (MIT). Granada: Quaternius (CC0).
+
+**Sons.** Todos são gravações importadas, cortadas e misturadas para o jogo. Tiros e mecânica das armas: [Free Firearms SFX Library](https://github.com/buddingmonkey/FreeFirearmsSFXLibrary) (CC0). Corpo, casa, portas e objetos: [FilmCow Recorded SFX](https://github.com/mcdoolz/filmcow-recorded-sounds) (uso livre). Motores: CryHam e batidas: Halleck e CryHam, do [Stunt Rally](https://github.com/stuntrally/stuntrally3) (CC BY 4.0). Impactos, passos e interface: Kenney, rubberduck, Ben Burnes e [acervo CC0 de lavenderdotpet](https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds). Do [C-Dogs SDL](https://github.com/cxong/cdogs-sdl), pelo Freesound: swuing, ceberation, kMoon e dersuperanton ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.pt-br)), themfish e Iceofdoom (CC BY 4.0), rakurka, ReadeOnly, JohnsonBrandEditing, tcrocker68, pushkin, Archeos, davdud101, Adam_N, jburunet e mariallinas (CC0). Buzinas e motores antigos: [APercy](https://github.com/APercy/automobiles_pck) (CC0); moto e pneu: Kenney e Landeplage (CC0). Rua, bichos e bares: [Moodist](https://github.com/remvze/moodist) (Pixabay e CC0) e [Blanket](https://github.com/rafaelmardojai/blanket) (Lisa Redfern e ezwa, domínio público). Vinhetas: instrumentos da [VCSL](https://github.com/sgossner/VCSL) e do Sonic Pi (CC0).
+
+**Música do rádio.** Thugs, From Here, Syntheticity, Crossroads, Familiar Roads e Defiance: [Tanner Helland](https://github.com/tannerhelland/free-music) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br)), convertidas e cortadas em partes. Hippety Hop, Beat One, 3 AM West End, Meditating Beat, Favorite, Fireworks e Arpent: fvi, do [Warfork](https://github.com/Warfork), Team Forbidden (CC0). As músicas que você escolher ficam só no seu aparelho.
+
+**Objetos de rua.** Lixeiras, sacos, caixas, pneus, cones e tampas: Poly Haven (CC0). Pichações, rachaduras e remendos do asfalto: ambientCG (CC0).
+
+**Árvores.** EZ-Tree (MIT). **Texturas e céu.** Poly Haven (CC0). **Motor.** Babylon.js (Apache 2.0) e three.js (MIT). **Letra.** Barlow, de Jeremy Tribby (SIL Open Font License).
+
+Fachadas, personagens e história são fictícios. Nomes de comércios vêm de guias públicos, sem vínculo com o jogo. Nomes de armas são só descrição; nenhum fabricante apoia o jogo. Jogo de fã, sem vínculo com a Rockstar Games.
