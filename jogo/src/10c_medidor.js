@@ -1,0 +1,16 @@
+/* ================= MEDIDOR =================
+   Mede quanto o aparelho gasta com cada parte do quadro, para saber o que aliviar. É calado: com o menu ou a pausa na tela, pinta num quadro que ninguém vê
+   e espera a placa de vídeo terminar. Não pisca nada, para na hora se o jogador voltar a jogar e continua na próxima parada de onde ficou */
+/* só roda com ?medir no endereço: medir gasta bateria e esquenta o aparelho antes do jogo */
+const GM={r:{},k:'borboleta-gm'},MEDIR=/medir/.test(location.search);
+async function medeGPU(){if(!QI.on||!LEVE||medeGPU.on||medeGPU.fim)return;medeGPU.on=1;const g=eng._gl,s0=QI.s,onde=EST,V=DIARIO.d.v,tam_=QI.w+'x'+QI.h,vivo=()=>EST===onde&&!document.hidden,tipo=new Map();PARES.forEach((p,o)=>tipo.set(p.m,o.material?.userData?.tipo||''));
+ if(GM.t!==tam_){GM.t=tam_;GM.r={};try{const q=JSON.parse(localStorage.getItem(GM.k)||'null');if(q&&q.v===V&&q.t===tam_)GM.r=q.r}catch(e){}}
+ const R=GM.r;let base=0;
+ const cron=(n=4)=>{QI.mudo=1;try{const fim_=()=>{QI.lePonto();g.bindFramebuffer(g.FRAMEBUFFER,null);eng._currentFramebuffer=undefined;eng.wipeCaches(true)};desenha();fim_();const a=performance.now();for(let i=0;i<n;i++)desenha();fim_();return(performance.now()-a)/n}finally{QI.mudo=0}},
+ passo=async(n,poe,tira)=>{if(R[n]&&n!=='tudo')return;await new Promise(r=>requestAnimationFrame(r));if(!vivo())throw 0;poe&&poe();try{const v=cron();if(n==='tudo'){base=v;if(!R[n]||onde==='pausa')R[n]=[v,0]}else R[n]=[v,v-base]}finally{tira&&tira()}},
+ sem=(n,f)=>{const L=[];return passo(n,()=>{for(const m of S.meshes)if(f(m)){L.push([m,m.layerMask]);m.layerMask=0}},()=>{for(const[m,k]of L)m.layerMask=k})},escala_=v=>{QI.s=v;tam()},t_=m=>tipo.get(m);
+ try{await folga(200);await passo('tudo');await passo('umPonto',()=>{QI.umPonto=1},()=>{QI.umPonto=0});await sem('soTela',()=>true);await passo('semPost',()=>{QI.semFim=QI.semBrilho=1},()=>{QI.semFim=QI.semBrilho=0});
+  await sem('semChao',m=>t_(m)==='chao');await passo('semSombra',()=>{SB.gente.para=1},()=>{SB.gente.para=0});await passo('semOcl',()=>{QI.semOcl=1},()=>{QI.semOcl=!DG().oc});
+  for(const[n,f]of[['semCasas',m=>/^q\d/.test(m.name)],['semLonge',m=>m.name==='longe'],['semVerde',m=>m.name==='placas'||['arv','capim'].includes(t_(m))],['semCeu',m=>m.name==='ceu'],['semGente',m=>['gente','jog','carro','vc','pv','parado'].includes(t_(m))||m.name==='parados']])await sem(n,f);
+  await passo('menor',()=>escala_(.61),()=>escala_(s0));await passo('semBrilho',()=>{QI.semBrilho=1},()=>{QI.semBrilho=0});await passo('semBorda',()=>{QI.am=0;QI.w=0;tam()},()=>{QI.am=DG().am;QI.w=0;tam()});{const L=[TX.pad,TX.padn,TX.fach_c,TX.fach_n].filter(Boolean).map(t=>[t,t.anisotropicFilteringLevel]);await passo('semFiltro',()=>L.forEach(([t])=>t.anisotropicFilteringLevel=1),()=>L.forEach(([t,k])=>t.anisotropicFilteringLevel=k))}await passo('tudo2');medeGPU.fim=1}catch(e){if(e)DIARIO.erro('medidor: '+e.message)}
+ const L=Object.entries(R);if(L.length){DIARIO.info('gpu_menu',(eng.__pv?'pv ':'')+(QI.tb?'tab ':'')+'q'+CFG.qual+' '+tam_+' '+onde+' · '+L.map(([n,[v,d]])=>n+' '+v.toFixed(1)+(d?' ('+(d>0?'+':'')+d.toFixed(1)+')':'')).join(' · '));try{localStorage.setItem(GM.k,JSON.stringify({v:V,t:tam_,r:R}))}catch(e){}}QI.soltaMudo?.();medeGPU.on=0}
