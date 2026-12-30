@@ -23,11 +23,14 @@ bun test                                     # testa contas, progresso e salas
 
 ## No Railway
 
-Hoje o serviço `jogo` roda a imagem pública `oven/bun` com um comando de início (`servidor/arranque.ts`). Ele baixa deste repositório a versão que está na variável `VERSAO_GIT`, guarda no volume e liga o servidor.
+Hoje o serviço `jogo` roda a imagem pública `oven/bun:1.3.14-alpine`. O comando de início busca `servidor/arranque.ts`, que baixa deste repositório a versão que está na variável `VERSAO_GIT`, guarda no volume e liga o servidor:
+
+```sh
+/bin/sh -c "wget -qO /tmp/a.ts https://raw.githubusercontent.com/devrenanferrari/juiz-de-fora-online/$VERSAO_GIT/servidor/arranque.ts && cp /tmp/a.ts /data/arranque.ts; exec bun --smol /data/arranque.ts"
+```
 
 - **Atualizar:** envie para o GitHub e troque `VERSAO_GIT` pelo novo commit. O Railway reinicia sozinho, com alguns segundos fora do ar.
 - **Voltar atrás:** ponha em `VERSAO_GIT` o commit anterior. Ele continua guardado no volume.
-- Mudou o `arranque.ts`? Gere o comando de novo com `bun testes/comando.ts`.
 - O banco (SQLite) e o jogo ficam no volume montado em `/data`. Sem o volume, as contas somem a cada atualização.
 - `PORT` e `RAILWAY_VOLUME_MOUNT_PATH` são do próprio Railway. Não há senha nem chave para configurar.
 - Só pode existir uma cópia do servidor: as salas vivem na memória dele.

@@ -1,6 +1,5 @@
-/* Arranque sem Dockerfile: o Railway roda a imagem pública do Bun com este arquivo no comando de início.
-   Baixa do GitHub a versão que está em VERSAO_GIT, guarda no volume e liga o servidor. Se o GitHub falhar, liga a última guardada.
-   Para gerar o comando de início: bun testes/comando.ts */
+/* Arranque sem Dockerfile: o comando de início do Railway (veja o README) busca este arquivo e roda na imagem pública do Bun.
+   Baixa do GitHub a versão que está em VERSAO_GIT, guarda no volume e liga o servidor. Se o GitHub falhar, liga a última guardada. */
 import { existsSync, mkdirSync, readdirSync, renameSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 const REPO = process.env.REPO_GIT || 'devrenanferrari/juiz-de-fora-online', V = process.env.VERSAO_GIT || 'main', BASE = (process.env.RAILWAY_VOLUME_MOUNT_PATH || '/tmp/jogo') + '/site';
@@ -25,7 +24,7 @@ mkdirSync(BASE, { recursive: true });
 for (let k = 1; !existsSync(D + '/servidor/servidor.ts'); k++) try { await baixa(); } catch (e) {
   diz('erro', { onde: 'baixar', vez: k, m: String(e).slice(0, 300) }); if (k < 4) { await Bun.sleep(1500 * k); continue; }
   const v = readdirSync(BASE).filter(f => existsSync(BASE + '/' + f + '/servidor/servidor.ts') && !f.endsWith('.meio')).sort((a, b) => statSync(BASE + '/' + b).mtimeMs - statSync(BASE + '/' + a).mtimeMs)[0];
-  if (!v) process.exit(1); D = BASE + '/' + v; diz('versão guardada', { v }); break;
+  if (!v) process.exit(1); D = BASE + '/' + v; process.env.VERSAO_GIT = v; diz('versão guardada', { v }); break;
 }
 utimesSync(D, new Date(), new Date()); /* fica a versão de agora e a anterior */
 for (const f of readdirSync(BASE).filter(f => BASE + '/' + f !== D).sort((a, b) => statSync(BASE + '/' + b).mtimeMs - statSync(BASE + '/' + a).mtimeMs).filter((f, i) => i > 0 || f.endsWith('.meio'))) rmSync(BASE + '/' + f, { recursive: true, force: true });
