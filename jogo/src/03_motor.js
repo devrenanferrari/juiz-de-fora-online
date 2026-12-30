@@ -11,9 +11,10 @@ const ponto=e=>TELA.gira?{x:e.clientY,y:innerWidth-e.clientX}:{x:e.clientX,y:e.c
 /* aparelho com pouca memória usa imagens menores e menos gente ao mesmo tempo */
 const LEVE=toque||(navigator.deviceMemory||8)<4;
 let CFG={rel:16.1,tempo:1,qual:1,som:1,auto:toque?1:0,ajuda:1,sensN:2,cam:1,camV:1,v:9};try{const s=JSON.parse(localStorage.getItem('borboleta')||'{}');if(s.v!==9){delete s.cam;delete s.camV;s.v=9}Object.assign(CFG,s)}catch(e){}
-if(!CFG.v8){CFG.v8=1;CFG.qual=1}/* a luz nova estreia no fim da tarde */if(!CFG.v14){CFG.v14=1;CFG.rel=16.1}
+if(!CFG.v8){CFG.v8=1;CFG.qual=1}/* a luz nova estreia no fim da tarde */if(!CFG.v14){CFG.v14=1;CFG.rel=16.1}/* até a 16, sair da página no meio da abertura rebaixava a qualidade para sempre: quem ficou assim volta para a média, uma vez */if(!CFG.v16){CFG.v16=1;if(CFG.qual===0)CFG.qual=1}
 /* conta as aberturas que não chegaram ao fim; depois de duas, tenta no nível mais leve */
-const TENT=(()=>{try{const n=+localStorage.getItem('borboleta-abre8')||0;localStorage.setItem('borboleta-abre8',n+1);return n}catch(e){return 0}})();if(TENT>1)CFG.qual=0;
+const TENT=(()=>{try{const n=+localStorage.getItem('borboleta-abre8')||0;localStorage.setItem('borboleta-abre8',n+1);return n}catch(e){return 0}})();/* o rebaixamento vale só para esta abertura e não fica guardado */let QERA=-1;if(TENT>1&&CFG.qual){QERA=CFG.qual;CFG.qual=0}
+/* quem fecha a página ou troca de aplicativo no meio não teve problema nenhum: só conta a abertura que morreu sozinha */{const p=n=>{if(!PRONTO_())try{localStorage.setItem('borboleta-abre8',n)}catch(e){}};addEventListener('pagehide',()=>p(TENT));document.addEventListener('visibilitychange',()=>p(document.hidden?TENT:TENT+1))}
 /* níveis de gráfico: leve, médio, alto. esc: pontos por pixel; perto: raio da cidade detalhada;
    arv: raio das árvores de verdade; tufo: tufos de capim; gente e carro: quantos ao mesmo tempo */
 const NIVEL=LEVE?[{esc:1.3,perto:60,arv:18,tufo:0,gente:6,carro:3},{esc:1.75,perto:78,arv:22,tufo:760,gente:8,carro:4},{esc:2.2,perto:96,arv:27,tufo:1500,gente:10,carro:5}]
