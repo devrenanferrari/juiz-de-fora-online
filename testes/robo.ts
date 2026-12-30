@@ -1,0 +1,19 @@
+/* robôs: jogadores de mentira para testar a sala. bun testes/robo.ts URL SALA N roteiro x z  — roteiros: anda, carro, moto, atira, parado, danca */
+const [U = 'http://localhost:3900', SALA = 'aberta', N = '3', ROT = 'anda', X = '0', Z = '0', TEMPO = '600'] = process.argv.slice(2);
+const AV = ['Female_Party_02', 'Male_Adult_01', 'Female_Adult_11', 'Male_Adult_04', 'Sports_Male_04', 'Female_Adult_08'], CAM = ['', 'Camisa azul', '', 'Regata preta'];
+const dorme = (ms: number) => new Promise(r => setTimeout(r, ms));
+for (let i = 0; i < +N; i++) (async () => {
+  const nome = ['Duda', 'Tiago', 'Bia', 'Marcos', 'Vini', 'Lara'][i % 6]! + (i > 5 ? i : '') + (process.env.SUF || ''); let r = await fetch(U + '/api/conta', { method: 'POST', headers: { Origin: U }, body: JSON.stringify({ nome, senha: 'abacaxi-77', adulto: true }) });
+  if (r.status !== 201) r = await fetch(U + '/api/entrar', { method: 'POST', headers: { Origin: U }, body: JSON.stringify({ nome, senha: 'abacaxi-77' }) }); const ck = r.headers.get('set-cookie')!.split(';')[0]!;
+  const ws = new WebSocket(U.replace('http', 'ws') + '/ws', { headers: { Origin: U, Cookie: ck } } as any); ws.binaryType = 'arraybuffer'; let id = 0, hp = 100, eu = { x: +X + i * 2.2, z: +Z + 3, y: +(process.env.Y || 0), yaw: 0 }, t0 = performance.now(), n = 0;
+  ws.onopen = () => ws.send(JSON.stringify({ k: 'entra', v: 1, sala: SALA, refaz: 1, ap: { av: AV[i % 6], ca: CAM[i % 4], cb: 1 } }));
+  ws.onmessage = e => { if (typeof e.data === 'string') { const o = JSON.parse(e.data); if (o.k === 'bem') { id = o.id; console.log(nome, 'entrou', id, 'sala', o.sala || 'aberta', 'gente', o.gente.length); } else if (o.k === 'dano') { hp -= o.d; console.log(nome, 'levou', o.d, 'de', o.de, 'arma', o.a, 'cabeça', o.c, 'vida', hp.toFixed(0)); if (hp <= 0) { hp = 0; ws.send('{"k":"morri","c":' + o.c + '}'); setTimeout(() => { hp = 100; ws.send('{"k":"renasci"}'); }, 4000); } } else if (o.k !== 'pong') console.log(nome, '<-', JSON.stringify(o).slice(0, 160)); } };
+  ws.onclose = e => console.log(nome, 'caiu', e.code, e.reason);
+  const b = new Uint8Array(39), v = new DataView(b.buffer); while (!id) await dorme(20);
+  const fim = Date.now() + +TEMPO * 1000; while (Date.now() < fim && ws.readyState === 1) { const t = (performance.now() - t0) / 1e3, carro = ROT === 'carro' || ROT === 'moto', R = carro ? 16 : 5, w = carro ? .55 : ROT === 'corre' ? 1.25 : .3; let x = eu.x, z = eu.z, vx = 0, vz = 0, yaw = +(process.env.YAW || 0), f1 = 0, f2 = 0, ex = 0;
+    if (ROT !== 'parado' && ROT !== 'atira' && ROT !== 'danca') { const a = t * w + i; x = +X + Math.sin(a) * R; z = +Z + Math.cos(a) * R; vx = Math.cos(a) * R * w; vz = -Math.sin(a) * R * w; yaw = Math.atan2(vx, vz); }
+    if (carro) { f1 |= 32; ex = ROT === 'moto' ? 0 : 1 + i % 5; } if (ROT === 'atira') f1 |= 4; if (ROT === 'danca') f1 |= 128; if (!hp) f1 = 16;
+    b[0] = 1; v.setUint32(1, performance.now() >>> 0, true); v.setFloat32(5, x, true); v.setFloat32(9, eu.y, true); v.setFloat32(13, z, true); v.setInt16(17, Math.atan2(Math.sin(yaw), Math.cos(yaw)) * 1e4, true); v.setInt16(19, carro ? -.12 * 1e4 : Math.atan2(Math.sin(yaw), Math.cos(yaw)) * 1e4, true); v.setInt16(21, vx * 100, true); v.setInt16(23, vz * 100, true); v.setInt16(25, 0, true); v.setInt8(27, 0); v.setUint8(28, hp); v.setUint8(29, f1); v.setUint8(30, f2); v.setUint8(31, carro || ROT === 'danca' ? 255 : [4, 5, 0, 3, 6, 7][i % 6]!); v.setUint8(32, ex); v.setUint8(33, carro ? 90 : 0); v.setUint8(34, 28); v.setUint8(35, 58); v.setUint8(36, 114); ws.send(b);
+    if (ROT === 'atira' && hp && ++n % 3 === 0) { const s = new Uint8Array(20), q = new DataView(s.buffer); s[0] = 2; s[1] = [4, 5, 0, 3, 6, 7][i % 6]!; q.setFloat32(2, x, true); q.setFloat32(6, eu.y + 1.4, true); q.setFloat32(10, z, true); q.setInt16(14, Math.sin(yaw) * 32000, true); q.setInt16(16, 0, true); q.setInt16(18, Math.cos(yaw) * 32000, true); ws.send(s); }
+    await dorme(66); } ws.close();
+})();

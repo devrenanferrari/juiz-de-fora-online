@@ -1,0 +1,6 @@
+node_modules/
+dados/
+baixa/
+*.br
+.DS_Store
+jogo/pub/
