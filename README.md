@@ -23,10 +23,15 @@ bun test                                     # testa contas, progresso e salas
 
 ## No Railway
 
-- O `Dockerfile` comprime os arquivos e sobe o servidor.
-- O banco (SQLite) fica no volume montado em `/data`. Sem o volume, as contas somem a cada atualização.
-- `PORT` e `RAILWAY_VOLUME_MOUNT_PATH` são postos pelo próprio Railway. Não há senha nem chave para configurar.
+Hoje o serviço `jogo` roda a imagem pública `oven/bun` com um comando de início (`servidor/arranque.ts`). Ele baixa deste repositório a versão que está na variável `VERSAO_GIT`, guarda no volume e liga o servidor.
+
+- **Atualizar:** envie para o GitHub e troque `VERSAO_GIT` pelo novo commit. O Railway reinicia sozinho, com alguns segundos fora do ar.
+- **Voltar atrás:** ponha em `VERSAO_GIT` o commit anterior. Ele continua guardado no volume.
+- Mudou o `arranque.ts`? Gere o comando de novo com `bun testes/comando.ts`.
+- O banco (SQLite) e o jogo ficam no volume montado em `/data`. Sem o volume, as contas somem a cada atualização.
+- `PORT` e `RAILWAY_VOLUME_MOUNT_PATH` são do próprio Railway. Não há senha nem chave para configurar.
 - Só pode existir uma cópia do servidor: as salas vivem na memória dele.
+- Se um dia o Railway tiver acesso a este repositório no GitHub, dá para ligar o serviço direto nele: o `Dockerfile` já está pronto.
 
 ## O que o servidor guarda
 

@@ -11,6 +11,7 @@ const PORTA = +(process.env.PORT || 3000), LOCAL = process.env.LOCAL === '1';
 const PUBLICO = resolve(process.env.PUBLICO || join(import.meta.dir, '..', 'publico'));
 const DADOS = resolve(process.env.DADOS || process.env.RAILWAY_VOLUME_MOUNT_PATH || join(import.meta.dir, '..', 'dados'));
 const log = (ev: string, o: Record<string, unknown> = {}) => console.log(JSON.stringify({ ev, ...o }));
+const VERSAO_GIT = (process.env.VERSAO_GIT || process.env.RAILWAY_GIT_COMMIT_SHA || '').slice(0, 7);
 const agora = () => Date.now(), LIM_CONTAS = +(process.env.LIM_CONTAS || 20);
 
 /* ---------- banco ---------- */
@@ -85,18 +86,23 @@ setInterval(() => { const n = agora(); for (const [k, b] of BALDES) if (n - b.t 
 /* ---------- arquivos ---------- */
 const TIPO: Record<string, string> = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', bin: 'application/octet-stream', webp: 'image/webp', jpg: 'image/jpeg', png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2', webmanifest: 'application/manifest+json', txt: 'text/plain; charset=utf-8', ico: 'image/x-icon' };
 type Arq = { p: string; tipo: string; tam: number; br: number; et: string; fixo: boolean };
-const ARQ = new Map<string, Arq>();
-function varre(dir: string, base = '') {
+let ARQ = new Map<string, Arq>();
+function varre(M: Map<string, Arq>, dir: string, base = '') {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, e.name), u = base + '/' + e.name;
-    if (e.isDirectory()) { varre(p, u); continue; }
-    if (e.name.endsWith('.br') || e.name.startsWith('.')) continue;
+    if (e.isDirectory()) { varre(M, p, u); continue; }
+    if (/\.(br|meio)$/.test(e.name) || e.name.startsWith('.')) continue;
     const s = statSync(p), b = p + '.br', br = existsSync(b) ? statSync(b).size : 0, fixo = /^\/(g|lib)\//.test(u);
-    ARQ.set(u, { p, tipo: TIPO[e.name.split('.').pop()!] || 'application/octet-stream', tam: s.size, br, et: '', fixo });
+    M.set(u, { p, tipo: TIPO[e.name.split('.').pop()!] || 'application/octet-stream', tam: s.size, br, et: '', fixo });
   }
 }
-if (existsSync(PUBLICO)) varre(PUBLICO);
-for (const [u, a] of ARQ) a.et = '"' + (a.fixo ? sha(u + a.tam) : createHash('sha256').update(await Bun.file(a.p).bytes()).digest('hex')).slice(0, 20) + '"';
+/* também é chamada depois que a compressão termina, para passar a entregar os arquivos menores */
+export async function varreDeNovo() {
+  const M = new Map<string, Arq>(); if (existsSync(PUBLICO)) varre(M, PUBLICO);
+  for (const [u, a] of M) a.et = '"' + (a.fixo ? sha(u + a.tam) : createHash('sha256').update(await Bun.file(a.p).bytes()).digest('hex')).slice(0, 20) + '"';
+  ARQ = M;
+}
+await varreDeNovo();
 const SEGURO: Record<string, string> = {
   'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'X-Frame-Options': 'DENY', 'X-Robots-Tag': 'noindex, nofollow',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
@@ -201,7 +207,7 @@ const srv = Bun.serve<Dado>({
   async fetch(r, s) {
     const u = new URL(r.url); let p = u.pathname;
     try {
-      if (p === '/saude') return new Response('ok', { headers: { 'Cache-Control': 'no-store' } });
+      if (p === '/saude') return new Response('ok ' + VERSAO_GIT, { headers: { 'Cache-Control': 'no-store' } });
       if (p === '/ws') {
         const o = r.headers.get('origin'), host = r.headers.get('x-forwarded-host') || r.headers.get('host'); let ok = false; try { ok = !!o && new URL(o).host === host; } catch { }
         if (!ok) return nao('Pedido de outro site', 403);
@@ -229,6 +235,6 @@ const srv = Bun.serve<Dado>({
     open(ws) { salas.abre(ws); }, message(ws, m) { salas.fala(ws, m); }, close(ws) { salas.fecha(ws); },
   },
 });
-log('no ar', { porta: srv.port, arquivos: ARQ.size, dados: DADOS });
+log('no ar', { versao: VERSAO_GIT, porta: srv.port, arquivos: ARQ.size, dados: DADOS });
 let saindo = 0;
 for (const s of ['SIGTERM', 'SIGINT'] as const) process.on(s, () => { if (saindo++) return; log('desligando'); salas.encerra(); setTimeout(() => { srv.stop(true); try { db.exec('PRAGMA wal_checkpoint(TRUNCATE)'); db.close(); } catch { } process.exit(0); }, 400); });
